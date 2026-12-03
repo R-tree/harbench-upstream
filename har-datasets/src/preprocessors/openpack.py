@@ -31,6 +31,7 @@ from .utils import (
     create_sliding_windows_multi_session,
     filter_invalid_samples,
     get_class_distribution,
+    resample_timeseries,
 )
 from .common import (
     download_file,
@@ -251,6 +252,12 @@ class OpenPackPreprocessor(BasePreprocessor):
                 # Note: Data contains operation=0-10, but operation=10 is rare (~0.7%) and
                 #       definition is unclear, so treated as undefined class
                 labels = np.where((labels == 0) | (labels == 10), -1, labels - 1)
+
+                # The files come at two rates: rows 33 ms apart for U0101-U0106
+                # (30.3 Hz), 30 ms apart for all other subjects (33.3 Hz).
+                step_ms = np.median(np.diff(df['unixtime'].values))
+                sensor_data, labels = resample_timeseries(
+                    sensor_data, labels, 1000 / step_ms, self.target_sampling_rate)
 
                 # Add as session (don't concatenate)
                 person_sessions[user_id].append((sensor_data, labels))
