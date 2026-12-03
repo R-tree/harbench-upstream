@@ -71,13 +71,15 @@ class MHEALTHPreprocessor(BasePreprocessor):
             },
             'LeftAnkle': {
                 'ACC': (0, 3),   # 3-axis acceleration
-                'GYRO': (3, 6),  # 3-axis gyroscope
-                'MAG': (6, 9)    # 3-axis magnetometer
+                # The README swaps these two: the data say magnetometer first
+                'MAG': (3, 6),   # 3-axis magnetometer
+                'GYRO': (6, 9)   # 3-axis gyroscope
             },
             'RightWrist': {
                 'ACC': (0, 3),   # 3-axis acceleration
-                'GYRO': (3, 6),  # 3-axis gyroscope
-                'MAG': (6, 9)    # 3-axis magnetometer
+                # The README swaps these two: the data say magnetometer first
+                'MAG': (3, 6),   # 3-axis magnetometer
+                'GYRO': (6, 9)   # 3-axis gyroscope
             }
         }
 
